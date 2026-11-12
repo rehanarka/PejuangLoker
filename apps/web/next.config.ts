@@ -1,9 +1,10 @@
+import { config } from "dotenv";
 import type { NextConfig } from "next";
 
+config({ path: "../../.env" });
+config();
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   reactCompiler: true,
   turbopack: {
     rules: {

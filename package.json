@@ -14,7 +14,12 @@
     "typecheck": "turbo run typecheck",
     "infra:up": "docker compose up -d",
     "infra:down": "docker compose down",
-    "infra:logs": "docker compose logs -f"
+    "infra:logs": "docker compose logs -f",
+    "db:generate": "pnpm --filter @pejuang-loker/api prisma:generate",
+    "db:migrate": "pnpm --filter @pejuang-loker/api prisma:migrate",
+    "db:deploy": "pnpm --filter @pejuang-loker/api prisma:deploy",
+    "db:seed": "pnpm --filter @pejuang-loker/api seed",
+    "db:studio": "pnpm --filter @pejuang-loker/api prisma:studio"
   },
   "devDependencies": {
     "turbo": "^2.6.0"

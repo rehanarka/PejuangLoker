@@ -8,4 +8,5 @@
 - Keeps navigation/UI minimal: only essential menu items (e.g. main destinations + account actions), dropping secondary links and decorative labels like anchor links to page sections or "Menu" captions. Confidence: 0.6
 - Likes playful "cute" motion details in marketing UI — idle floating chips/badges, sparkles, gentle logo wobble — not only functional entrance/hover transitions, while keeping each effect subtle. Confidence: 0.5
 - When a design is approved, wants it captured as a `design.md` spec in a root `Referensi agent/` folder and used as the source of truth for redesigning the rest of the app's pages. Confidence: 0.5
+- Uses a `development`-centric Git flow: all latest code lands on `development`, each feature branch (P1, P2, …) is merged/PR'd into `development` rather than `main`. Confidence: 0.6
 - Builds web projects on a TypeScript stack: Next.js (App Router) + Tailwind/shadcn on the frontend, NestJS + Prisma/PostgreSQL + Redis/BullMQ on the backend, Docker Compose + GitHub Actions + Nginx VPS for infra. Confidence: 0.6

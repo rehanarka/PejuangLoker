@@ -1,23 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import type { ReactNode } from "react";
 import { Providers } from "./providers";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-<<<<<<< Updated upstream
-  title: "Pejuang Loker",
-  description: "Cari lowongan kerja, lamar, dan pantau progresnya.",
-=======
   title: {
     default: "PejuangLoker — Cari kerja dengan sumber yang jelas",
     template: "%s · PejuangLoker",
@@ -32,16 +25,15 @@ export const metadata: Metadata = {
     "kerja Indonesia",
     "PejuangLoker",
   ],
->>>>>>> Stashed changes
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
+    <html lang="id" suppressHydrationWarning className={`${sans.variable} h-full`}>
+      <body className="min-h-full bg-background font-sans text-foreground">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <Providers>{children}</Providers>
       </body>
     </html>

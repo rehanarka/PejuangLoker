@@ -178,6 +178,7 @@ export interface JobDetail extends JobSummary {
   description: string;
   requirements: string[];
   benefits: string[];
+  appliedByMe: boolean;
   sources: JobSourceRecord[];
   skills: SkillSummary[];
   company: CompanySummary & {
@@ -201,6 +202,15 @@ export interface CategoryOption extends CategorySummary {
 
 export interface CompanyDirectoryItem extends CompanySummary {
   locationCity: string | null;
+  jobCount: number;
+}
+
+export interface AdminCompanyOption {
+  id: string;
+  name: string;
+  slug: string;
+  website: string | null;
+  locations: { city: string; province: string; isPrimary: boolean }[];
   jobCount: number;
 }
 

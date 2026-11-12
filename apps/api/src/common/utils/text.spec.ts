@@ -33,16 +33,16 @@ describe('jaccardSimilarity', () => {
 describe('duplicateScore', () => {
   it('memberi skor tinggi untuk lowongan yang sama', () => {
     const score = duplicateScore(
-      { title: 'Staf Administrasi', companyName: 'PT Maju', city: 'Jember' },
-      { title: 'Staf Administrasi', companyName: 'PT Maju', city: 'Jember' },
+      { title: 'Staf Administrasi', companyName: 'PT Maju', city: 'Jakarta' },
+      { title: 'Staf Administrasi', companyName: 'PT Maju', city: 'Jakarta' },
     );
     expect(score).toBe(1);
   });
 
   it('memberi skor lebih rendah jika perusahaan dan kota berbeda', () => {
     const score = duplicateScore(
-      { title: 'Staf Administrasi', companyName: 'PT Maju', city: 'Jember' },
-      { title: 'Staf Administrasi', companyName: 'CV Lain', city: 'Banyuwangi' },
+      { title: 'Staf Administrasi', companyName: 'PT Maju', city: 'Jakarta' },
+      { title: 'Staf Administrasi', companyName: 'CV Lain', city: 'Bandung' },
     );
     expect(score).toBeLessThan(0.72);
   });

@@ -63,9 +63,6 @@ export function Topbar({
 
       <div className="min-w-0">
         <p className="truncate text-sm font-semibold">{label}</p>
-        <p className="hidden text-[11px] text-muted-foreground sm:block">
-          Informasi lowongan dengan sumber yang jelas
-        </p>
       </div>
 
       <div className="ml-auto flex items-center gap-2">

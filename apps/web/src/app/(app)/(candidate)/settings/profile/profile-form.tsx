@@ -177,7 +177,7 @@ export function ProfileForm({ me }: { me: MeResponse }) {
               id="profile-location"
               value={location}
               onChange={(event) => setLocation(event.target.value)}
-              placeholder="Mis. Jember, Jawa Timur"
+              placeholder="Mis. Jakarta, DKI Jakarta"
               maxLength={120}
             />
           </div>
@@ -216,7 +216,7 @@ export function ProfileForm({ me }: { me: MeResponse }) {
                 id="profile-locations"
                 value={preferredLocations}
                 onChange={(event) => setPreferredLocations(event.target.value)}
-                placeholder="Mis. Jember, Banyuwangi"
+                placeholder="Mis. Jakarta, Surabaya"
               />
             </div>
             <div className="space-y-1.5">

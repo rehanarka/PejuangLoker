@@ -4,7 +4,7 @@
 **Status:** Draft untuk MVP\
 **Tanggal:** 12 November 2026\
 **Produk:** PejuangLokal --- platform pencarian dan pengelolaan lowongan
-kerja lokal\
+kerja\
 **Dokumen terkait:** `DESIGN.md`
 
 ------------------------------------------------------------------------
@@ -12,10 +12,9 @@ kerja lokal\
 ## 1. Ringkasan Produk
 
 PejuangLokal adalah platform pencarian kerja yang membantu pencari kerja
-menemukan lowongan yang relevan, terutama di wilayah Jember, Banyuwangi,
-Bondowoso, dan wilayah sekitar. Platform menggabungkan lowongan dari
-sumber yang diizinkan, perusahaan/mitra yang mendaftarkan lowongan,
-serta input kurasi admin.
+menemukan lowongan yang relevan di berbagai kota di seluruh Indonesia.
+Platform menggabungkan lowongan dari sumber yang diizinkan,
+perusahaan/mitra yang mendaftarkan lowongan, serta input kurasi admin.
 
 Nilai utama produk bukan hanya menampilkan daftar lowongan. PejuangLokal
 berfokus pada **kualitas informasi**: sumber lowongan jelas, tanggal
@@ -522,8 +521,8 @@ staging.
 
 ## 17. Keputusan yang Masih Terbuka
 
-1.  Apakah MVP hanya fokus Jember Raya atau langsung beberapa kota di
-    Tapal Kuda?
+1.  Apakah MVP langsung mencakup seluruh Indonesia atau bertahap per
+    wilayah?
 2.  Apakah lowongan employer-submitted masuk MVP atau setelah katalog
     stabil?
 3.  Sumber lowongan mana yang secara eksplisit mengizinkan integrasi?

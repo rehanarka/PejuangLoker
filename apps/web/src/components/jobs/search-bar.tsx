@@ -102,7 +102,7 @@ export function SearchBar({
               <Input
                 value={location}
                 onChange={(event) => setLocation(event.target.value)}
-                placeholder="Kota, mis. Jember"
+                placeholder="Kota atau provinsi"
                 className="h-11 border-transparent bg-muted/60 pl-9 focus-visible:bg-card"
               />
             </div>

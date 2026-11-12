@@ -1,0 +1,12 @@
+# Taste — Code preferences
+- Writes in Indonesian and expects replies, UI copy, and docs in Indonesian (with English technical terms where standard). Confidence: 0.7
+- Prefers hero sections that are full-bleed across the viewport width (background/gradient edge-to-edge) instead of a boxed card with rounded corners, border, and shadow; inner content can still be max-width constrained. Confidence: 0.7
+- Wants the first hero section to fill the full viewport height (screen-height, not just a content-height block) and to be visually distinguished from the section below — a clear contrast/boundary rather than an abrupt, ambiguous edge. Confidence: 0.6
+- Dislikes "AI slop" landing-page filler — e.g. decorative trust badges/reassurance pills above the headline ("Setiap lowongan punya sumber yang bisa ditelusuri") — and asks for them to be removed rather than reworded. Confidence: 0.65
+- Wants marketing/landing UI animated with Framer Motion (`framer-motion`) rather than hand-rolled CSS transitions — install it and add entrance/scroll-reveal/hover motion for a livelier feel. Confidence: 0.6
+- Prefers landing-page navigation as a floating, compact "pill" that overlays the hero — collapsed to the logo and expanding on click — instead of a conventional full-width navbar bar. Confidence: 0.5
+- Keeps navigation/UI minimal: only essential menu items (e.g. main destinations + account actions), dropping secondary links and decorative labels like anchor links to page sections or "Menu" captions. Confidence: 0.6
+- Likes playful "cute" motion details in marketing UI — idle floating chips/badges, sparkles, gentle logo wobble — not only functional entrance/hover transitions, while keeping each effect subtle. Confidence: 0.5
+- When a design is approved, wants it captured as a `design.md` spec in a root `Referensi agent/` folder and used as the source of truth for redesigning the rest of the app's pages. Confidence: 0.5
+- Uses a `development`-centric Git flow: all latest code lands on `development`, each feature branch (P1, P2, …) is merged/PR'd into `development` rather than `main`. Confidence: 0.6
+- Builds web projects on a TypeScript stack: Next.js (App Router) + Tailwind/shadcn on the frontend, NestJS + Prisma/PostgreSQL + Redis/BullMQ on the backend, Docker Compose + GitHub Actions + Nginx VPS for infra. Confidence: 0.6

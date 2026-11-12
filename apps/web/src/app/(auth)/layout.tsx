@@ -24,7 +24,7 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
         </div>
         <div className="relative max-w-md">
           <h2 className="text-3xl font-bold tracking-tight text-balance">
-            Kerja lokal, informasi yang bisa kamu telusuri.
+            Lowongan kerja, informasi yang bisa kamu telusuri.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-white/70">
             PejuangLoker menampilkan sumber asli, tanggal publikasi, dan waktu
@@ -41,7 +41,7 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
             </li>
             <li className="flex gap-2.5">
               <LockKeyhole className="mt-0.5 size-4 shrink-0 text-brand-300" />
-              Fokus Jember Raya: Jember, Banyuwangi, Bondowoso.
+              Bisa diakses dari berbagai kota di Indonesia.
             </li>
           </ul>
         </div>

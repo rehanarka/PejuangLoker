@@ -17,7 +17,7 @@ import { buildQuery, getSession, serverFetch } from "@/lib/server-api";
 export const metadata: Metadata = {
   title: "Cari Lowongan",
   description:
-    "Temukan lowongan kerja lokal di Jember, Banyuwangi, Bondowoso, dan sekitarnya.",
+    "Temukan lowongan kerja dari berbagai kota di seluruh Indonesia dengan sumber yang jelas.",
 };
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -91,10 +91,10 @@ export default async function JobsPage({
         />
         <div className="relative max-w-3xl">
           <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-brand-300 uppercase">
-            <ShieldCheck className="size-3.5" /> Jember Raya · sumber jelas
+            <ShieldCheck className="size-3.5" /> Portal lowongan · sumber jelas
           </p>
           <h1 className="mt-2 text-2xl font-bold tracking-tight text-balance sm:text-3xl">
-            Kerja lokal, informasi yang bisa kamu telusuri.
+            Lowongan kerja, informasi yang bisa kamu telusuri.
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/70">
             Setiap lowongan menampilkan sumber asli, tanggal publikasi, dan waktu

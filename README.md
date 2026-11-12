@@ -1,10 +1,9 @@
 # PejuangLoker
 
-Portal lowongan kerja lokal untuk Jember Raya (Jember, Banyuwangi, Bondowoso, dan
-sekitarnya). Fokus produknya bukan sekadar daftar lowongan, tetapi **kualitas
-informasi**: sumber asli selalu dicatat, tanggal publikasi dan pemeriksaan terlihat,
-duplikasi direview manual, dan pencari kerja bisa menyimpan lowongan serta memantau
-lamaran.
+Portal lowongan kerja untuk seluruh Indonesia. Fokus produknya bukan sekadar daftar
+lowongan, tetapi **kualitas informasi**: sumber asli selalu dicatat, tanggal
+publikasi dan pemeriksaan terlihat, duplikasi direview manual, dan pencari kerja
+bisa menyimpan lowongan serta memantau lamaran.
 
 Dokumen produk: [`docs/PRD.md`](docs/PRD.md) · [`docs/DESIGN.md`](docs/DESIGN.md) ·
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/API.md`](docs/API.md)

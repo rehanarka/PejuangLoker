@@ -270,7 +270,7 @@ export function JobForm({
               id="job-city"
               value={city}
               onChange={(event) => setCity(event.target.value)}
-              placeholder="Jember"
+              placeholder="Jakarta"
             />
           </div>
           <div className="space-y-1.5">

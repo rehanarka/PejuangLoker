@@ -12,28 +12,24 @@ const sans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "PejuangLoker — Cari kerja lokal dengan sumber yang jelas",
+    default: "PejuangLoker — Cari kerja dengan sumber yang jelas",
     template: "%s · PejuangLoker",
   },
   description:
-    "Cari lowongan kerja di Jember, Banyuwangi, Bondowoso, dan sekitarnya. Setiap lowongan menampilkan sumber, tanggal, dan status pemeriksaan.",
+    "Cari lowongan kerja dari seluruh Indonesia. Setiap lowongan menampilkan sumber, tanggal, dan status pemeriksaan.",
   applicationName: "PejuangLoker",
   keywords: [
-    "lowongan kerja Jember",
-    "lowongan Banyuwangi",
-    "lowongan Bondowoso",
-    "kerja lokal",
+    "lowongan kerja",
+    "cari kerja",
+    "portal lowongan kerja",
+    "kerja Indonesia",
     "PejuangLoker",
   ],
 };
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}`;
 
-export default function RootLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="id" suppressHydrationWarning className={`${sans.variable} h-full`}>
       <body className="min-h-full bg-background font-sans text-foreground">

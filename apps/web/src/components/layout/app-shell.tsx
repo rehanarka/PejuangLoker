@@ -55,7 +55,7 @@ export function AppShell({
         <footer className="mx-auto w-full max-w-[1440px] px-4 pb-6 text-xs text-muted-foreground sm:px-6 lg:px-8">
           <div className="flex flex-col gap-2 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} PejuangLoker. Sumber lowongan selalu ditampilkan.</p>
-            <p>Jember · Banyuwangi · Bondowoso · sekitarnya</p>
+            <p>Untuk pencari kerja di seluruh Indonesia</p>
           </div>
         </footer>
       </div>

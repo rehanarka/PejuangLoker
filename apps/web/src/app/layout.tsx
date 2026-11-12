@@ -14,8 +14,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+<<<<<<< Updated upstream
   title: "Pejuang Loker",
   description: "Cari lowongan kerja, lamar, dan pantau progresnya.",
+=======
+  title: {
+    default: "PejuangLoker — Cari kerja dengan sumber yang jelas",
+    template: "%s · PejuangLoker",
+  },
+  description:
+    "Cari lowongan kerja dari seluruh Indonesia. Setiap lowongan menampilkan sumber, tanggal, dan status pemeriksaan.",
+  applicationName: "PejuangLoker",
+  keywords: [
+    "lowongan kerja",
+    "cari kerja",
+    "portal lowongan kerja",
+    "kerja Indonesia",
+    "PejuangLoker",
+  ],
+>>>>>>> Stashed changes
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

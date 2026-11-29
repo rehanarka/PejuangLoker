@@ -79,6 +79,13 @@ Query: `page` (default 1), `perPage` (default 12, maks. 50).
 | POST | `/me/applications` | Body `{ jobId, status?, appliedAt?, notes? }` |
 | PATCH | `/me/applications/:id` | Body `{ status?, appliedAt?, notes? }` |
 | POST | `/me/applications/:id/events` | Body `{ status, note? }` |
+| GET | `/me/scrape-searches` | Pencarian kata kunci milik user |
+| POST | `/me/scrape-searches` | Body `{ keyword, location?, pages?, frequencyHours? }` |
+| PATCH | `/me/scrape-searches/:id` | Ubah status/jadwal |
+| DELETE | `/me/scrape-searches/:id` | Hapus pencarian |
+| POST | `/me/scrape-searches/:id/run` | Masukkan pencarian ke queue |
+| GET | `/me/scrape-sources` | Referensi URL milik user |
+| POST | `/me/scrape-sources` | Body `{ url, label?, mode?, frequencyHours? }` |
 
 Status aplikasi: `INTERESTED`, `APPLIED`, `ASSESSMENT`, `INTERVIEW`, `OFFER`,
 `REJECTED`, `WITHDRAWN`.
@@ -88,6 +95,13 @@ Status aplikasi: `INTERESTED`, `APPLIED`, `ASSESSMENT`, `INTERVIEW`, `OFFER`,
 | Method | Path | Keterangan |
 | --- | --- | --- |
 | GET | `/admin/stats` | Ringkasan operasional |
+| GET | `/admin/scrape-searches` | Semua pencarian kata kunci |
+| POST | `/admin/scrape-searches` | Body `{ keyword, location?, pages?, frequencyHours? }` |
+| PATCH | `/admin/scrape-searches/:id` | Ubah status/jadwal |
+| DELETE | `/admin/scrape-searches/:id` | Hapus pencarian |
+| POST | `/admin/scrape-searches/:id/run` | Jalankan sekarang |
+| GET | `/admin/scrape-sources` | Semua referensi URL |
+| POST | `/admin/scrape-sources` | Tambah referensi URL |
 | GET | `/admin/jobs` | Filter `status`, `q`, `page`, `perPage` |
 | GET | `/admin/jobs/:id` | Detail untuk form edit |
 | POST | `/admin/jobs` | Buat lowongan |

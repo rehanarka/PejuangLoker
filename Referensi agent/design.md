@@ -8,6 +8,8 @@
 
 ## 1. Prinsip Desain
 
+Landing page memakai scope `.light-scope` sehingga selalu tampil terang, apa pun tema aplikasi. Halaman auth memakai `.auth-light` dengan aturan token yang sama.
+
 Landing page PejuangLoker harus terasa:
 
 - **Ringan dan lapang** — banyak ruang kosong, tidak penuh card.
@@ -133,6 +135,9 @@ Mobile: panel vertikal, link dan tombol full-width.
 
 ### Perilaku
 
+- **Default saat landing dimuat: expanded.**
+- Scroll turun melewati ±48px → otomatis collapse ke logo saja.
+- Kembali ke atas (≤8px) → otomatis expand lagi.
 - Klik pill → expand.
 - Klik link → collapse lalu navigasi.
 - Klik di luar pill → collapse.
@@ -140,6 +145,7 @@ Mobile: panel vertikal, link dan tombol full-width.
 - Animasi buka/tutup: Framer Motion `layout`, spring `stiffness: 320`, `damping: 30`.
 - Konten expanded fade-in.
 - `prefers-reduced-motion` → tanpa animasi.
+- Logout dari area mana pun → redirect ke landing page `/`.
 
 ---
 
@@ -385,3 +391,65 @@ Target minimum: **360px** tanpa overflow horizontal.
 - [ ] `prefers-reduced-motion` dihormati.
 - [ ] Tidak ada data/klaim palsu.
 - [ ] Responsif di 360px, 768px, dan 1440px.
+
+---
+
+## 13. Auth Split Layout (Login & Register)
+
+Halaman `/login` dan `/register` memakai split layout dua kolom.
+
+- **Login:** form di kiri, panel visual di kanan.
+- **Register:** kebalikannya — panel visual di kiri, form di kanan.
+- Lebar grid menyesuaikan: form ±0.95fr, visual ±1.05fr.
+- Split aktif mulai breakpoint `md` (≥768px). Di bawah itu hanya form.
+- Halaman auth selalu **light mode** memakai wrapper `.auth-light`, apa pun tema aplikasinya.
+
+### Struktur
+
+```text
+page background #f7f8fa, padding 12–16px
+  container max-w-1400, rounded 28px, border black/6, shadow 0 20px 60px
+  login    : [ form 0.95fr ] [ visual 1.05fr ]
+  register : [ visual 1.05fr ] [ form 0.95fr ]
+```
+
+### Kolom Form (kiri)
+
+- Background putih, padding 24–64px.
+- Logo PejuangLoker di atas.
+- Form di tengah vertikal, lebar maksimal `448px`.
+- Footer kecil: copyright + “Sumber lowongan selalu ditampilkan.”
+- Mobile: panel kanan disembunyikan; form tetap satu kolom.
+
+### Panel Visual (kanan)
+
+- Gradient `from-[#173a4d] via-brand-700 to-brand-500`.
+- Margin 8px, radius 24px, overflow hidden.
+- Dekorasi: dot pattern putih, dua blob blur, dua sparkle.
+- Orbit icon: Search, Building2, Bookmark, BriefcaseBusiness dalam lingkaran kaca.
+- Pusat: kartu mockup yang berubah mengikuti fakta.
+- Kiri dan kanan kartu: tombol panah **bubble** `rounded-full` (40px), border putih/20, `bg-white/10`, backdrop blur, hover `bg-white/20`, `aria-label` sebelumnya/berikutnya.
+- Bawah: eyebrow “Kenapa PejuangLoker”, judul fakta, deskripsi, dot navigasi.
+- Fakta bisa diganti lewat tombol panah atau dot.
+
+### Fakta & Visual
+
+| Fakta | Visual |
+| --- | --- |
+| Sumber selalu tercatat | Card lowongan dengan baris sumber (`loker.id`) + link eksternal + status diperiksa |
+| Status tidak dikarang | Card status: Aktif, terakhir diperiksa, lokasi, tenggat dekat |
+| Karier tetap teratur | Card tracker: Dilamar → Interview → Offer, ikon lock, catatan privat |
+
+- Fakta bisa diganti lewat dot navigasi.
+- Transisi fakta memakai `AnimatePresence` (fade + slide 8–14px).
+- Orbit icon memakai `IdleFloat`; sparkle memakai `Sparkle`.
+- `prefers-reduced-motion` menonaktifkan transisi.
+
+### File
+
+| File | Isi |
+| --- | --- |
+| `apps/web/src/app/(auth)/layout.tsx` | Split shell, logo, footer |
+| `apps/web/src/components/auth/showcase.tsx` | Panel fakta, visual mockup, dot navigasi |
+| `apps/web/src/app/(auth)/login/*` | Form login |
+| `apps/web/src/app/(auth)/register/*` | Form register |

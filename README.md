@@ -6,7 +6,8 @@ publikasi dan pemeriksaan terlihat, duplikasi direview manual, dan pencari kerja
 bisa menyimpan lowongan serta memantau lamaran.
 
 Dokumen produk: [`docs/PRD.md`](docs/PRD.md) · [`docs/DESIGN.md`](docs/DESIGN.md) ·
-[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/API.md`](docs/API.md)
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/API.md`](docs/API.md) ·
+[`docs/DEPLOY_VERCEL_RAILWAY.md`](docs/DEPLOY_VERCEL_RAILWAY.md)
 
 ## Fitur MVP
 
@@ -18,6 +19,11 @@ Dokumen produk: [`docs/PRD.md`](docs/PRD.md) · [`docs/DESIGN.md`](docs/DESIGN.m
 - Simpan lowongan (idempotent) dan tracker lamaran privat per pengguna.
 - Panel admin: ringkasan, CRUD lowongan, moderasi status, impor CSV dengan preview
   per baris, review duplikat, audit log.
+- Pencarian lowongan berbasis kata kunci: worker mengambil hasil dari sumber yang
+  mengizinkan (provider aktif: Kalibrr), menyaring preferensi, dedupe, lalu
+  menyimpan sebagai `PENDING_REVIEW`.
+- Referensi URL scraping untuk halaman listing/detail yang menyediakan JSON-LD
+  `JobPosting`.
 - Loading, empty, error, dan success feedback pada halaman utama.
 - App shell responsif: sidebar collapsible di desktop, drawer di mobile, tema terang/gelap.
 
@@ -77,6 +83,20 @@ pnpm dev            # web :3000, api :3001, worker
 - Web: http://localhost:3000
 - API: http://localhost:3001/api/v1
 - Health: http://localhost:3001/api/v1/health
+
+## Scraping berdasarkan kata kunci
+
+Buka **Pencarian Scraping** di panel admin atau **Pencarian** di area kandidat.
+Masukkan kata kunci dan lokasi (contoh: `developer`, `Indonesia`). Worker akan:
+
+1. Mengambil hasil pencarian Kalibrr.
+2. Memfilter judul/deskripsi dan lokasi.
+3. Menyaring preferensi kandidat (admin tidak difilter).
+4. Menormalkan URL dan mendeteksi duplikat.
+5. Menyimpan lowongan baru sebagai `PENDING_REVIEW`.
+
+Lowongan tidak langsung tampil publik sampai admin menyetujui. LinkedIn, Glints,
+dan JobStreet hanya didukung lewat API resmi/izin; halaman mereka tidak di-scrape.
 
 ### Tidak ada data demo
 

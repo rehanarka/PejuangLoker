@@ -107,9 +107,16 @@ di tangan admin.
 ## 6. Queue dan worker
 
 - `QUEUE_ENABLED=true` mengaktifkan BullMQ di API.
-- API mendaftarkan job scheduler `expire-overdue-jobs` setiap 6 jam.
-- Worker memproses job tersebut: lowongan `ACTIVE` yang `deadline < now` diubah
-  menjadi `EXPIRED`.
+- API mendaftarkan scheduler `expire-overdue-jobs` setiap 6 jam,
+  `scrape-due-sources` setiap jam, dan `scrape-due-searches` setiap jam pada menit
+  ke-15.
+- Worker memproses lowongan `ACTIVE` yang `deadline < now` menjadi `EXPIRED`.
+- `scrape-source` mengambil URL referensi yang didaftarkan admin/kandidat.
+- `scrape-search` mengambil hasil kata kunci dari provider yang diizinkan
+  (saat ini Kalibrr), memfilter preferensi, dedupe, lalu menyimpan
+  `PENDING_REVIEW`.
+- Sumber yang melarang scraping (LinkedIn, Glints, JobStreet) tidak diproses;
+  integrasi hanya lewat API resmi/izin.
 - Queue dibuat opsional agar pengembangan tanpa Redis tetap bisa berjalan
   (`QUEUE_ENABLED=false`).
 

@@ -1,0 +1,54 @@
+name: Scrape cron
+
+on:
+  schedule:
+    # Setiap jam. GitHub Actions memakai UTC.
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: scrape-cron
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      REDIS_URL: ${{ secrets.REDIS_URL }}
+      NODE_ENV: production
+      SCRAPER_USER_AGENT: ${{ vars.SCRAPER_USER_AGENT }}
+      SCRAPER_MAX_SOURCES_PER_RUN: "10"
+      SCRAPER_MAX_JOBS_PER_SEARCH: "60"
+      SCRAPER_MAX_SEARCHES_PER_RUN: "10"
+      SCRAPER_CRON_DEADLINE_MS: "1200000"
+      SCRAPER_REQUEST_DELAY_MS: "2500"
+      SCRAPER_TIMEOUT_MS: "15000"
+      SCRAPER_BLOCKED_HOSTS: "linkedin.com,jobstreet.co.id,jobstreet.com,glints.com"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.18.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm --filter @pejuang-loker/api prisma:generate
+
+      - name: Build worker
+        run: pnpm --filter @pejuang-loker/shared build && pnpm --filter @pejuang-loker/worker build
+
+      - name: Run scrape once
+        run: node apps/worker/dist/index.js --once

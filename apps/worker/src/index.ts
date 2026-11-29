@@ -723,6 +723,15 @@ async function processScrapeSearch(searchId: string): Promise<{
   }
 }
 
+const MAX_SEARCHES_PER_CRON = Math.min(
+  25,
+  Math.max(1, Number(process.env.SCRAPER_MAX_SEARCHES_PER_RUN ?? 10)),
+);
+const CRON_DEADLINE_MS = Math.max(
+  60_000,
+  Number(process.env.SCRAPER_CRON_DEADLINE_MS ?? 20 * 60 * 1000),
+);
+
 async function processDueScrapeSearches(): Promise<{
   processed: number;
   failed: number;
@@ -733,7 +742,7 @@ async function processDueScrapeSearches(): Promise<{
       nextRunAt: { lte: new Date() },
     },
     orderBy: { nextRunAt: 'asc' },
-    take: 5,
+    take: MAX_SEARCHES_PER_CRON,
   });
 
   let failed = 0;
@@ -750,6 +759,41 @@ async function processDueScrapeSearches(): Promise<{
   return { processed: searches.length, failed };
 }
 
+/**
+ * Mode cron: proses pekerjaan yang jatuh tempo lalu keluar.
+ * Dipakai oleh GitHub Actions / cron host tanpa worker yang hidup terus.
+ */
+async function runOnce(): Promise<void> {
+  const startedAt = Date.now();
+  const summary = {
+    expired: 0,
+    processed: 0,
+    failed: 0,
+  };
+
+  const expired = await expireOverdueJobs();
+  summary.expired = expired.expired;
+  console.log(`[cron] ${summary.expired} lowongan kedaluwarsa`);
+
+  const budgetLeft = () => Date.now() - startedAt < CRON_DEADLINE_MS;
+
+  if (budgetLeft()) {
+    const sources = await processDueScrapeSources();
+    summary.processed += sources.processed;
+    summary.failed += sources.failed;
+  }
+
+  if (budgetLeft()) {
+    const searches = await processDueScrapeSearches();
+    summary.processed += searches.processed;
+    summary.failed += searches.failed;
+  }
+
+  console.log(
+    `[cron] selesai dalam ${Math.round((Date.now() - startedAt) / 1000)}s: ${JSON.stringify(summary)}`,
+  );
+}
+
 async function expireOverdueJobs(): Promise<{ expired: number }> {
   const result = await prisma.job.updateMany({
     where: { status: 'ACTIVE', deadline: { lt: new Date() } },
@@ -758,6 +802,23 @@ async function expireOverdueJobs(): Promise<{ expired: number }> {
   return { expired: result.count };
 }
 
+const RUN_ONCE = process.argv.includes('--once') || process.env.WORKER_MODE === 'once';
+
+if (RUN_ONCE) {
+  await runOnce()
+    .catch((error) => {
+      console.error(`[cron] gagal: ${errorMessage(error)}`);
+      process.exitCode = 1;
+    })
+    .finally(async () => {
+      connection.disconnect();
+      await prisma.$disconnect();
+    });
+} else {
+  startWorkers();
+}
+
+function startWorkers(): void {
 const maintenanceWorker = new Worker(
   MAINTENANCE_QUEUE,
   async (job) => {
@@ -830,3 +891,4 @@ process.on('SIGTERM', () => void shutdown('SIGTERM'));
 console.log(
   `[worker] Menunggu queue "${MAINTENANCE_QUEUE}" dan "${SCRAPE_QUEUE}" (${REDIS_URL})`,
 );
+}

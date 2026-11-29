@@ -6,6 +6,7 @@ import { Combine, Loader2, XOctagon } from "lucide-react";
 import { toast } from "sonner";
 import { apiFetch, errorMessage } from "@/lib/api";
 import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 
 export function DuplicateActions({
   candidateId,
@@ -21,20 +22,13 @@ export function DuplicateActions({
   secondaryTitle: string;
 }) {
   const [pending, setPending] = useState<string | null>(null);
+  const [confirmKeep, setConfirmKeep] = useState<
+    { keepJobId: string | null } | null
+  >(null);
   const router = useRouter();
 
   async function resolve(keepJobId: string | null) {
     const isMerge = keepJobId !== null;
-    if (
-      !window.confirm(
-        isMerge
-          ? `Gabungkan kedua lowongan? Lowongan yang tidak dipertahankan akan diarsipkan, dan sumbernya dipindahkan.`
-          : "Abaikan kandidat duplikat ini tanpa mengubah lowongan?",
-      )
-    ) {
-      return;
-    }
-
     setPending(keepJobId ?? "IGNORE");
     try {
       await apiFetch(`/admin/duplicates/${candidateId}/resolve`, {
@@ -46,6 +40,7 @@ export function DuplicateActions({
         ),
       });
       toast.success(isMerge ? "Lowongan digabungkan." : "Kandidat duplikat diabaikan.");
+      setConfirmKeep(null);
       router.refresh();
     } catch (error) {
       toast.error(errorMessage(error));
@@ -60,7 +55,7 @@ export function DuplicateActions({
         type="button"
         size="sm"
         disabled={pending !== null}
-        onClick={() => resolve(primaryJobId)}
+        onClick={() => setConfirmKeep({ keepJobId: primaryJobId })}
         title={`Pertahankan ${primaryTitle}`}
       >
         {pending === primaryJobId ? (
@@ -75,7 +70,7 @@ export function DuplicateActions({
         size="sm"
         variant="outline"
         disabled={pending !== null}
-        onClick={() => resolve(secondaryJobId)}
+        onClick={() => setConfirmKeep({ keepJobId: secondaryJobId })}
         title={`Pertahankan ${secondaryTitle}`}
       >
         {pending === secondaryJobId ? (
@@ -90,7 +85,7 @@ export function DuplicateActions({
         size="sm"
         variant="ghost"
         disabled={pending !== null}
-        onClick={() => resolve(null)}
+        onClick={() => setConfirmKeep({ keepJobId: null })}
         className="text-muted-foreground"
       >
         {pending === "IGNORE" ? (
@@ -100,6 +95,24 @@ export function DuplicateActions({
         )}
         Abaikan
       </Button>
+
+      <ConfirmDialog
+        open={confirmKeep !== null}
+        onOpenChange={(open) => {
+          if (!open) setConfirmKeep(null);
+        }}
+        title={confirmKeep?.keepJobId ? "Gabungkan lowongan" : "Abaikan duplikat"}
+        description={
+          confirmKeep?.keepJobId
+            ? "Lowongan yang tidak dipertahankan akan diarsipkan, dan sumbernya dipindahkan."
+            : "Kandidat duplikat akan diabaikan tanpa mengubah lowongan."
+        }
+        confirmLabel={confirmKeep?.keepJobId ? "Gabungkan" : "Abaikan"}
+        pending={pending !== null}
+        onConfirm={() =>
+          confirmKeep ? resolve(confirmKeep.keepJobId) : Promise.resolve()
+        }
+      />
     </div>
   );
 }

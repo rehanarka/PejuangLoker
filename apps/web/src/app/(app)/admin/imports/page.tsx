@@ -17,7 +17,7 @@ export default async function AdminImportsPage() {
       <PageHeader
         eyebrow="Admin"
         title="Import center"
-        description="Impor lowongan dari CSV dengan validasi per baris dan preview sebelum commit. Lowongan hasil impor masuk sebagai menunggu moderasi."
+        description="Impor lowongan dari CSV dengan validasi per baris dan preview sebelum commit. Lowongan hasil impor langsung aktif."
         actions={
           <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
             <FileUp className="size-4" /> Maks. 2 MB / 500 baris

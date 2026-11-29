@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, LogOut, Settings, ShieldCheck, UserRound } from "lucide-react";
+import {
+  ChevronDown,
+  Globe2,
+  LogOut,
+  Settings,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
 import type { User } from "@pejuang-loker/shared";
 import { apiFetch, errorMessage } from "@/lib/api";
 import { getInitials } from "@/lib/format";
@@ -42,7 +49,7 @@ export function UserMenu({ user }: { user: User }) {
     try {
       await apiFetch("/auth/logout", { method: "POST" });
       setOpen(false);
-      router.push("/jobs");
+      router.push("/");
       router.refresh();
     } catch (caught) {
       setError(errorMessage(caught));
@@ -66,7 +73,10 @@ export function UserMenu({ user }: { user: User }) {
         <span className="hidden max-w-28 truncate text-sm font-medium sm:block">
           {user.name.split(" ")[0]}
         </span>
-        <ChevronDown className="size-3.5 text-muted-foreground" aria-hidden="true" />
+        <ChevronDown
+          className="size-3.5 text-muted-foreground"
+          aria-hidden="true"
+        />
       </button>
 
       {open ? (
@@ -76,7 +86,9 @@ export function UserMenu({ user }: { user: User }) {
         >
           <div className="border-b border-border px-2.5 py-2">
             <p className="truncate text-sm font-semibold">{user.name}</p>
-            <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+            <p className="truncate text-xs text-muted-foreground">
+              {user.email}
+            </p>
             {user.role === "ADMIN" ? (
               <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold text-secondary-foreground">
                 <ShieldCheck className="size-3" /> Admin
@@ -89,7 +101,17 @@ export function UserMenu({ user }: { user: User }) {
             onClick={() => setOpen(false)}
             className="mt-1 flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition hover:bg-muted"
           >
-            <UserRound className="size-4 text-muted-foreground" /> Profil & preferensi
+            <UserRound className="size-4 text-muted-foreground" /> Profil &
+            preferensi
+          </Link>
+          <Link
+            href="/settings/sources"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition hover:bg-muted"
+          >
+            <Globe2 className="size-4 text-muted-foreground" /> Referensi
+            scraping
           </Link>
           <Link
             href="/applications"
@@ -106,7 +128,8 @@ export function UserMenu({ user }: { user: User }) {
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm transition hover:bg-muted"
             >
-              <ShieldCheck className="size-4 text-muted-foreground" /> Panel admin
+              <ShieldCheck className="size-4 text-muted-foreground" /> Panel
+              admin
             </Link>
           ) : null}
           {error ? (

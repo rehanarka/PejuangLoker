@@ -23,7 +23,7 @@ export function StatCard({
         <p className="text-sm font-medium text-muted-foreground">{label}</p>
         <span
           className={cn(
-            "flex size-9 items-center justify-center rounded-lg bg-secondary text-primary",
+            "flex size-10 items-center justify-center rounded-xl bg-accent-soft text-primary",
             accent,
           )}
         >
@@ -36,7 +36,7 @@ export function StatCard({
   );
 
   const className =
-    "block rounded-xl border border-border bg-card p-5 shadow-card transition";
+    "block rounded-2xl border border-border bg-card p-5 shadow-card transition";
 
   if (href) {
     return (

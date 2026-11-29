@@ -2,10 +2,12 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import type { MeResponse } from "@pejuang-loker/shared";
 
-const origin = (
+const configuredOrigin =
   process.env.API_URL ??
   process.env.NEXT_PUBLIC_API_URL ??
-  "http://localhost:3001"
+  "";
+const origin = (
+  configuredOrigin.trim() || "http://localhost:3001"
 ).replace(/\/$/, "");
 
 export const API_BASE = `${origin}/api/v1`;

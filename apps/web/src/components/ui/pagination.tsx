@@ -38,7 +38,7 @@ export function Pagination({
   ).filter((value) => value >= 1 && value <= totalPages);
 
   const linkClass =
-    "inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-border bg-card px-2.5 text-sm font-medium transition hover:bg-muted";
+    "inline-flex h-9 min-w-9 items-center justify-center rounded-full border border-border bg-card px-2.5 text-sm font-medium transition hover:-translate-y-px hover:bg-muted";
 
   return (
     <nav aria-label="Navigasi halaman" className="mt-8 flex flex-wrap items-center justify-center gap-1.5">

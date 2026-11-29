@@ -122,7 +122,7 @@ export function RegisterForm({ next }: { next?: string }) {
           ) : null}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 lg:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="register-password">Password</Label>
             <div className="relative">
@@ -139,10 +139,16 @@ export function RegisterForm({ next }: { next?: string }) {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
+                aria-label={
+                  showPassword ? "Sembunyikan password" : "Tampilkan password"
+                }
                 className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground"
               >
-                {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                {showPassword ? (
+                  <EyeOff className="size-4" />
+                ) : (
+                  <Eye className="size-4" />
+                )}
               </button>
             </div>
             {errors.password ? (
@@ -162,7 +168,9 @@ export function RegisterForm({ next }: { next?: string }) {
               aria-invalid={Boolean(errors.confirmPassword)}
             />
             {errors.confirmPassword ? (
-              <p className="text-xs text-destructive">{errors.confirmPassword}</p>
+              <p className="text-xs text-destructive">
+                {errors.confirmPassword}
+              </p>
             ) : null}
           </div>
         </div>
@@ -191,7 +199,8 @@ export function RegisterForm({ next }: { next?: string }) {
         </Link>
       </p>
       <p className="mt-4 text-center text-xs text-muted-foreground">
-        Gunakan email aktif. Verifikasi email akan ditambahkan setelah alur dasar stabil.
+        Gunakan email aktif. Verifikasi email akan ditambahkan setelah alur
+        dasar stabil.
       </p>
     </div>
   );

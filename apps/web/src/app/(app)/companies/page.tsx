@@ -55,7 +55,7 @@ export default async function CompaniesPage({
         />
         <button
           type="submit"
-          className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
+          className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-px hover:bg-primary/90"
         >
           <Search className="size-4" /> Cari
         </button>
@@ -71,7 +71,7 @@ export default async function CompaniesPage({
             {companies.data.map((company) => (
               <article
                 key={company.id}
-                className="flex flex-col rounded-xl border border-border bg-card p-5 shadow-card transition hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-popover"
+                className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-card transition duration-200 hover:-translate-y-1 hover:border-brand-500/25 hover:shadow-popover"
               >
                 <div className="flex items-start gap-3">
                   <CompanyAvatar
@@ -132,7 +132,7 @@ export default async function CompaniesPage({
             q ? (
               <Link
                 href="/companies"
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:-translate-y-px hover:bg-primary/90"
               >
                 Hapus pencarian
               </Link>

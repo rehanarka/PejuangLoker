@@ -25,7 +25,7 @@ export function JobCard({
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card p-5 shadow-card transition hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-popover",
+        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-card transition duration-200 hover:-translate-y-1 hover:border-brand-500/25 hover:shadow-popover",
         job.featured && "border-primary/20",
       )}
     >
@@ -61,13 +61,13 @@ export function JobCard({
       </div>
 
       <div className="mt-3 flex flex-wrap gap-1.5">
-        <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+        <span className="rounded-full border border-border bg-surface-soft px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
           {WORK_MODE_LABELS[job.workMode]}
         </span>
-        <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+        <span className="rounded-full border border-border bg-surface-soft px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
           {EMPLOYMENT_TYPE_LABELS[job.employmentType]}
         </span>
-        <span className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+        <span className="rounded-full border border-border bg-surface-soft px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
           {EXPERIENCE_LABELS[job.experienceLevel]}
         </span>
       </div>

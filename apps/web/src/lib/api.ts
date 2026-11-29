@@ -1,7 +1,8 @@
-const origin = (
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001"
-).replace(/\/$/, "");
+const configuredOrigin = process.env.NEXT_PUBLIC_API_URL ?? "";
+const origin = configuredOrigin.trim().replace(/\/$/, "");
 
+// Kosong berarti panggil /api/v1 pada origin yang sama (di-proxy oleh
+// Next.js rewrites / Nginx), sehingga cookie tetap first-party.
 export const API_BASE = `${origin}/api/v1`;
 
 export class ApiClientError extends Error {

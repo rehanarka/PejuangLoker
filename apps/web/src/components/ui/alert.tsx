@@ -33,7 +33,7 @@ export function Alert({
     <div
       role={variant === "error" ? "alert" : "status"}
       className={cn(
-        "flex items-start gap-2.5 rounded-lg border px-3.5 py-3 text-sm",
+        "flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm",
         styles[variant],
         className,
       )}

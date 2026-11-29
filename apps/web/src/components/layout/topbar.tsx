@@ -2,23 +2,26 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import type { User } from "@pejuang-loker/shared";
 import { ThemeToggle } from "./theme-toggle";
 import { UserMenu } from "./user-menu";
 
 const PAGE_LABELS: { match: (pathname: string) => boolean; label: string }[] = [
-  { match: (p) => p === "/jobs", label: "Cari Lowongan" },
+  { match: (p) => p === "/jobs", label: "Lowongan" },
   { match: (p) => p.startsWith("/jobs/"), label: "Detail Lowongan" },
   { match: (p) => p.startsWith("/companies"), label: "Perusahaan" },
   { match: (p) => p === "/dashboard", label: "Dashboard" },
   { match: (p) => p.startsWith("/saved"), label: "Lowongan Tersimpan" },
   { match: (p) => p.startsWith("/applications"), label: "Lamaran Saya" },
+  { match: (p) => p.startsWith("/settings/sources"), label: "Referensi Scraping" },
   { match: (p) => p.startsWith("/settings/profile"), label: "Profil" },
   { match: (p) => p === "/admin", label: "Ringkasan Admin" },
   { match: (p) => p.startsWith("/admin/jobs"), label: "Kelola Lowongan" },
   { match: (p) => p.startsWith("/admin/imports"), label: "Import Data" },
+  { match: (p) => p.startsWith("/admin/sources"), label: "Sumber Scraping" },
   { match: (p) => p.startsWith("/admin/duplicates"), label: "Review Duplikat" },
+  { match: (p) => p.startsWith("/admin/reports"), label: "Laporan Loker" },
   { match: (p) => p.startsWith("/admin/audit-logs"), label: "Audit Log" },
 ];
 
@@ -38,7 +41,7 @@ export function Topbar({
     PAGE_LABELS.find((item) => item.match(pathname))?.label ?? "PejuangLoker";
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-card/85 px-4 backdrop-blur-md lg:h-[72px] lg:px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-surface-glass px-4 backdrop-blur-xl lg:h-[72px] lg:px-6">
       <button
         type="button"
         onClick={onOpenMobile}
@@ -66,15 +69,6 @@ export function Topbar({
       </div>
 
       <div className="ml-auto flex items-center gap-2">
-        <button
-          type="button"
-          aria-label="Notifikasi"
-          className="relative inline-flex size-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition hover:bg-muted hover:text-foreground"
-        >
-          <Bell className="size-4" />
-          <span className="absolute top-2 right-2 size-1.5 rounded-full bg-brand-500" />
-        </button>
-
         <ThemeToggle />
 
         {user ? (

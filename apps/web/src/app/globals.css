@@ -59,33 +59,37 @@
   --color-pastel-blue: #dceef7;
   --color-pastel-pink: #f7e0ef;
 
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-glass: var(--surface-glass);
+  --color-accent-soft: var(--accent-soft);
+
   --color-success: #267a55;
   --color-warning: #a66a16;
   --color-danger: #b54747;
   --color-info: #356f9b;
 
-  --shadow-card: 0 2px 10px rgb(20 30 40 / 5%);
-  --shadow-popover: 0 12px 32px rgb(20 30 40 / 12%);
+  --shadow-card: 0 1px 2px rgb(16 36 46 / 3%);
+  --shadow-popover: 0 10px 30px rgb(16 36 46 / 10%);
 }
 
 :root {
-  --background: #f5f6f8;
-  --foreground: #202124;
+  --background: #f7f8fa;
+  --foreground: #171717;
   --card: #ffffff;
-  --card-foreground: #202124;
+  --card-foreground: #171717;
   --popover: #ffffff;
-  --popover-foreground: #202124;
+  --popover-foreground: #171717;
   --primary: #315d72;
   --primary-foreground: #ffffff;
   --secondary: #eaf4f9;
   --secondary-foreground: #315d72;
-  --muted: #f0f2f4;
-  --muted-foreground: #6b7280;
+  --muted: #f1f3f5;
+  --muted-foreground: rgb(23 23 23 / 56%);
   --accent: #eaf4f9;
   --accent-foreground: #315d72;
   --destructive: #b54747;
-  --border: #e4e7eb;
-  --input: #e4e7eb;
+  --border: rgb(0 0 0 / 7%);
+  --input: rgb(0 0 0 / 8%);
   --ring: #4c91b5;
   --chart-1: #4c91b5;
   --chart-2: #267a55;
@@ -101,6 +105,9 @@
   --sidebar-accent-foreground: #315d72;
   --sidebar-border: #e4e7eb;
   --sidebar-ring: #4c91b5;
+  --surface-soft: #f7f8fa;
+  --surface-glass: rgb(255 255 255 / 85%);
+  --accent-soft: #dceef7;
 }
 
 .dark {
@@ -135,6 +142,9 @@
   --sidebar-accent-foreground: #cbe9f7;
   --sidebar-border: color-mix(in oklab, #ffffff 10%, transparent);
   --sidebar-ring: #4c91b5;
+  --surface-soft: #1d272f;
+  --surface-glass: rgb(23 29 34 / 85%);
+  --accent-soft: #23343f;
 }
 
 @layer base {
@@ -162,4 +172,30 @@
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
   }
+}
+
+/* Halaman auth & landing selalu terang, apa pun tema aplikasinya. */
+.auth-light,
+.light-scope {
+  color-scheme: light;
+  color: var(--foreground);
+  background-color: var(--background);
+  --background: #f7f8fa;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #315d72;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf4f9;
+  --secondary-foreground: #315d72;
+  --muted: #f1f3f5;
+  --muted-foreground: rgb(23 23 23 / 56%);
+  --accent: #eaf4f9;
+  --accent-foreground: #315d72;
+  --destructive: #b54747;
+  --border: rgb(0 0 0 / 7%);
+  --input: rgb(0 0 0 / 8%);
+  --ring: #4c91b5;
 }

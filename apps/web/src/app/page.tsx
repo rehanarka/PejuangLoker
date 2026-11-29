@@ -30,10 +30,8 @@ export const metadata: Metadata = {
 };
 
 const SOURCE_REFERENCES = [
-  { name: "LinkedIn", href: "https://www.linkedin.com/jobs/" },
-  { name: "Glints", href: "https://glints.com/id" },
-  { name: "Loker.id", href: "https://loker.id" },
-  { name: "JobStreet", href: "https://www.jobstreet.co.id" },
+  { name: "Kalibrr", href: "https://www.kalibrr.com" },
+  { name: "Lever", href: "https://jobs.lever.co" },
 ];
 
 const CATEGORIES = [
@@ -99,7 +97,7 @@ export default async function LandingPage() {
   const session = await getSession();
 
   return (
-    <div className="min-h-svh bg-[#f7f8fa] text-brand-950">
+    <div className="light-scope min-h-svh bg-[#f7f8fa] text-brand-950">
       <a
         href="#konten"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand-950 focus:px-4 focus:py-2 focus:text-sm focus:text-white"
@@ -236,7 +234,8 @@ export default async function LandingPage() {
                   ))}
                 </div>
                 <p className="mt-3 text-[11px] text-brand-950/35">
-                  Sumber asli setiap lowongan selalu ditautkan di halaman
+                  Sumber aktif: Kalibrr dan halaman karier ber-JSON-LD seperti
+                  Lever. Sumber asli setiap lowongan selalu ditautkan di halaman
                   detail.
                 </p>
               </div>

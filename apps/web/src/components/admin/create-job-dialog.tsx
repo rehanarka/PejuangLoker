@@ -29,7 +29,7 @@ export function CreateJobDialog({
         open={open}
         onOpenChange={setOpen}
         title="Tambah lowongan"
-        description="Lowongan baru sebaiknya berstatus menunggu moderasi sebelum dipublikasikan."
+        description="Lowongan baru langsung aktif. Gunakan laporan pengguna untuk meninjau masalah."
         className="sm:max-w-3xl"
       >
         <JobForm

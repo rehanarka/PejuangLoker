@@ -12,8 +12,8 @@ export function Select({
       <select
         data-slot="select"
         className={cn(
-          "h-10 w-full appearance-none rounded-lg border border-input bg-card px-3 pr-9 text-sm text-foreground shadow-xs outline-none transition-[color,box-shadow]",
-          "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25",
+          "h-10 w-full appearance-none rounded-xl border border-input bg-card px-3.5 pr-9 text-sm text-foreground outline-none transition-[color,box-shadow,border-color]",
+          "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/20",
           "disabled:cursor-not-allowed disabled:opacity-60",
           className,
         )}

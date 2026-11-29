@@ -119,7 +119,7 @@ export function ImportCenter({ batches }: { batches: ImportBatchRecord[] }) {
       );
       setPreview(batch);
       toast.success(
-        `Commit selesai: ${batch.importedRows} lowongan masuk sebagai menunggu moderasi.`,
+        `Commit selesai: ${batch.importedRows} lowongan langsung aktif.`,
       );
       router.refresh();
     } catch (caught) {

@@ -16,12 +16,14 @@ import {
 import { toast } from "sonner";
 import type { JobStatus, JobSummary } from "@pejuang-loker/shared";
 import { apiFetch, errorMessage } from "@/lib/api";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 
 const actionClass =
   "inline-flex size-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition hover:bg-muted hover:text-foreground disabled:opacity-50";
 
 export function AdminJobActions({ job }: { job: JobSummary }) {
   const [pending, setPending] = useState<string | null>(null);
+  const [confirmArchive, setConfirmArchive] = useState(false);
   const router = useRouter();
 
   async function setStatus(status: JobStatus) {
@@ -51,17 +53,6 @@ export function AdminJobActions({ job }: { job: JobSummary }) {
     } finally {
       setPending(null);
     }
-  }
-
-  function archive() {
-    if (
-      !window.confirm(
-        `Arsipkan “${job.title}”? Lowongan tidak akan tampil di pencarian publik.`,
-      )
-    ) {
-      return;
-    }
-    void setStatus("ARCHIVED");
   }
 
   return (
@@ -151,7 +142,7 @@ export function AdminJobActions({ job }: { job: JobSummary }) {
       {job.status !== "ARCHIVED" ? (
         <button
           type="button"
-          onClick={archive}
+          onClick={() => setConfirmArchive(true)}
           disabled={pending !== null}
           className={`${actionClass} hover:border-destructive/30 hover:bg-destructive/10 hover:text-destructive`}
           aria-label={`Arsipkan ${job.title}`}
@@ -164,6 +155,20 @@ export function AdminJobActions({ job }: { job: JobSummary }) {
           )}
         </button>
       ) : null}
+
+      <ConfirmDialog
+        open={confirmArchive}
+        onOpenChange={setConfirmArchive}
+        title="Arsipkan lowongan"
+        description={`Arsipkan “${job.title}”? Lowongan tidak akan tampil di pencarian publik.`}
+        confirmLabel="Arsipkan"
+        destructive
+        pending={pending === "ARCHIVED"}
+        onConfirm={async () => {
+          await setStatus("ARCHIVED");
+          setConfirmArchive(false);
+        }}
+      />
     </div>
   );
 }

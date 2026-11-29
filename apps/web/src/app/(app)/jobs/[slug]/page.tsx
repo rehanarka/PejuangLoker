@@ -17,6 +17,7 @@ import type { JobDetail } from "@pejuang-loker/shared";
 import { CompanyAvatar } from "@/components/jobs/company-avatar";
 import { JobCard } from "@/components/jobs/job-card";
 import { JobStatusBadge } from "@/components/jobs/job-status-badge";
+import { ReportJobButton } from "@/components/jobs/report-job-button";
 import { SaveJobButton } from "@/components/jobs/save-job-button";
 import { TrackApplicationButton } from "@/components/jobs/track-application-button";
 import { Alert } from "@/components/ui/alert";
@@ -76,12 +77,18 @@ export default async function JobDetailPage({
 
   return (
     <div className="space-y-6">
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+      <nav
+        aria-label="Breadcrumb"
+        className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground"
+      >
         <Link href="/jobs" className="transition hover:text-foreground">
-          Cari Lowongan
+          Lowongan
         </Link>
         <span aria-hidden="true">/</span>
-        <Link href={`/companies/${job.company.slug}`} className="transition hover:text-foreground">
+        <Link
+          href={`/companies/${job.company.slug}`}
+          className="transition hover:text-foreground"
+        >
           {job.company.name}
         </Link>
         <span aria-hidden="true">/</span>
@@ -101,7 +108,9 @@ export default async function JobDetailPage({
                 <h1 className="text-balance text-xl font-bold tracking-tight sm:text-2xl">
                   {job.title}
                 </h1>
-                {job.status !== "ACTIVE" ? <JobStatusBadge status={job.status} /> : null}
+                {job.status !== "ACTIVE" ? (
+                  <JobStatusBadge status={job.status} />
+                ) : null}
                 {job.featured ? (
                   <Badge className="border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
                     <Sparkles className="size-3" /> Unggulan
@@ -162,6 +171,10 @@ export default async function JobDetailPage({
               initialSaved={Boolean(job.savedByMe)}
               isAuthenticated={isAuthenticated}
             />
+            <ReportJobButton
+              jobId={job.id}
+              isAuthenticated={isAuthenticated}
+            />
             <TrackApplicationButton
               jobId={job.id}
               jobTitle={job.title}
@@ -189,8 +202,8 @@ export default async function JobDetailPage({
           {job.status === "CLOSED"
             ? "Sumber menyatakan lowongan sudah ditutup."
             : "Tenggat lamaran sudah lewat berdasarkan data yang tercatat."}{" "}
-          Kamu masih bisa menyimpannya sebagai referensi, tetapi jangan mengandalkan
-          lowongan ini sebagai peluang aktif.
+          Kamu masih bisa menyimpannya sebagai referensi, tetapi jangan
+          mengandalkan lowongan ini sebagai peluang aktif.
         </Alert>
       ) : null}
 
@@ -201,6 +214,16 @@ export default async function JobDetailPage({
               <CardTitle>Deskripsi pekerjaan</CardTitle>
             </CardHeader>
             <CardContent>
+              {job.descriptionIsSummary ? (
+                <Alert
+                  variant="info"
+                  title="Ini ringkasan dari sumber"
+                  className="mb-4"
+                >
+                  Buka tautan sumber asli untuk membaca deskripsi lengkap dan
+                  persyaratan yang mungkin tidak tercakup di ringkasan ini.
+                </Alert>
+              ) : null}
               <div className="text-sm leading-relaxed whitespace-pre-line text-foreground/90">
                 {job.description}
               </div>
@@ -215,7 +238,10 @@ export default async function JobDetailPage({
               <CardContent>
                 <ul className="space-y-2.5">
                   {job.requirements.map((item) => (
-                    <li key={item} className="flex gap-2.5 text-sm text-foreground/90">
+                    <li
+                      key={item}
+                      className="flex gap-2.5 text-sm text-foreground/90"
+                    >
                       <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
                       <span>{item}</span>
                     </li>
@@ -233,7 +259,10 @@ export default async function JobDetailPage({
               <CardContent>
                 <ul className="space-y-2.5">
                   {job.benefits.map((item) => (
-                    <li key={item} className="flex gap-2.5 text-sm text-foreground/90">
+                    <li
+                      key={item}
+                      className="flex gap-2.5 text-sm text-foreground/90"
+                    >
                       <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" />
                       <span>{item}</span>
                     </li>
@@ -268,14 +297,17 @@ export default async function JobDetailPage({
           <Card className="border-primary/20">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-primary" /> Sumber & pemeriksaan
+                <ShieldCheck className="size-4 text-primary" /> Sumber &
+                pemeriksaan
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               {primarySource ? (
                 <>
                   <div>
-                    <p className="text-xs text-muted-foreground">Sumber tercatat</p>
+                    <p className="text-xs text-muted-foreground">
+                      Sumber tercatat
+                    </p>
                     <a
                       href={primarySource.sourceUrl}
                       target="_blank"
@@ -288,10 +320,14 @@ export default async function JobDetailPage({
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Ditemukan</p>
-                    <p className="font-medium">{formatDate(primarySource.discoveredAt)}</p>
+                    <p className="font-medium">
+                      {formatDate(primarySource.discoveredAt)}
+                    </p>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground">Terakhir diperiksa</p>
+                    <p className="text-xs text-muted-foreground">
+                      Terakhir diperiksa
+                    </p>
                     <p className="font-medium">
                       {primarySource.lastCheckedAt
                         ? formatDate(primarySource.lastCheckedAt)
@@ -301,13 +337,13 @@ export default async function JobDetailPage({
                 </>
               ) : (
                 <p className="text-muted-foreground">
-                  Sumber asli belum dicatat untuk lowongan ini. Konfirmasi langsung ke
-                  perusahaan sebelum melamar.
+                  Sumber asli belum dicatat untuk lowongan ini. Konfirmasi
+                  langsung ke perusahaan sebelum melamar.
                 </p>
               )}
               <p className="border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">
-                PejuangLoker tidak mengirim lamaran. CTA di atas membuka sumber resmi
-                atau halaman lamaran yang disediakan perusahaan.
+                PejuangLoker tidak mengirim lamaran. CTA di atas membuka sumber
+                resmi atau halaman lamaran yang disediakan perusahaan.
               </p>
               {closed ? (
                 <p className="flex items-start gap-2 text-xs text-warning">
@@ -375,7 +411,9 @@ export default async function JobDetailPage({
               <p className="flex items-center gap-2">
                 <Clock className="size-3.5" /> Tenggat lamaran:{" "}
                 <span className="font-medium text-foreground">
-                  {job.deadline ? formatDate(job.deadline) : "Tidak dicantumkan"}
+                  {job.deadline
+                    ? formatDate(job.deadline)
+                    : "Tidak dicantumkan"}
                 </span>
               </p>
               <p className="flex items-center gap-2">
@@ -398,7 +436,12 @@ export default async function JobDetailPage({
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {job.similarJobs.map((similar, index) => (
-              <JobCard key={similar.id} job={similar} index={index} isAuthenticated={isAuthenticated} />
+              <JobCard
+                key={similar.id}
+                job={similar}
+                index={index}
+                isAuthenticated={isAuthenticated}
+              />
             ))}
           </div>
         </section>

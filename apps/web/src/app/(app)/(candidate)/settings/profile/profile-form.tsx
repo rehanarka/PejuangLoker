@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { TagListInput } from "@/components/ui/tag-list-input";
 import { Textarea } from "@/components/ui/textarea";
 import { apiFetch, errorMessage } from "@/lib/api";
 
@@ -30,21 +31,6 @@ const schema = z.object({
     .optional(),
 });
 
-function listToText(values: string[]): string {
-  return values.join(", ");
-}
-
-function textToList(value: string): string[] {
-  return Array.from(
-    new Set(
-      value
-        .split(/[,\n]/)
-        .map((item) => item.trim())
-        .filter(Boolean),
-    ),
-  );
-}
-
 export function ProfileForm({ me }: { me: MeResponse }) {
   const profile = me.profile;
   const [name, setName] = useState(me.user.name);
@@ -52,12 +38,12 @@ export function ProfileForm({ me }: { me: MeResponse }) {
   const [phone, setPhone] = useState(profile?.phone ?? "");
   const [location, setLocation] = useState(profile?.location ?? "");
   const [bio, setBio] = useState(profile?.bio ?? "");
-  const [skills, setSkills] = useState(listToText(profile?.skills ?? []));
-  const [preferredLocations, setPreferredLocations] = useState(
-    listToText(profile?.preferredLocations ?? []),
+  const [skills, setSkills] = useState<string[]>(profile?.skills ?? []);
+  const [preferredLocations, setPreferredLocations] = useState<string[]>(
+    profile?.preferredLocations ?? [],
   );
-  const [preferredCategories, setPreferredCategories] = useState(
-    listToText(profile?.preferredCategories ?? []),
+  const [preferredCategories, setPreferredCategories] = useState<string[]>(
+    profile?.preferredCategories ?? [],
   );
   const [resumeUrl, setResumeUrl] = useState(profile?.resumeUrl ?? "");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -97,9 +83,9 @@ export function ProfileForm({ me }: { me: MeResponse }) {
         body: JSON.stringify({
           ...parsed.data,
           resumeUrl: parsed.data.resumeUrl || undefined,
-          skills: textToList(skills),
-          preferredLocations: textToList(preferredLocations),
-          preferredCategories: textToList(preferredCategories),
+          skills,
+          preferredLocations,
+          preferredCategories,
         }),
       });
       toast.success("Profil berhasil disimpan.");
@@ -200,34 +186,31 @@ export function ProfileForm({ me }: { me: MeResponse }) {
           <CardTitle>Skill & preferensi</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="profile-skills">Skill</Label>
-            <Input
-              id="profile-skills"
-              value={skills}
-              onChange={(event) => setSkills(event.target.value)}
-              placeholder="Pisahkan dengan koma, mis. Excel, administrasi, komunikasi"
-            />
-          </div>
+          <TagListInput
+            id="profile-skills"
+            label="Skill"
+            values={skills}
+            onChange={setSkills}
+            placeholder="Tambah skill, mis. Excel"
+            hint="Tambahkan satu per satu. Skill dipakai untuk mencocokkan lowongan."
+          />
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label htmlFor="profile-locations">Preferensi lokasi</Label>
-              <Input
-                id="profile-locations"
-                value={preferredLocations}
-                onChange={(event) => setPreferredLocations(event.target.value)}
-                placeholder="Mis. Jakarta, Surabaya"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="profile-categories">Preferensi kategori</Label>
-              <Input
-                id="profile-categories"
-                value={preferredCategories}
-                onChange={(event) => setPreferredCategories(event.target.value)}
-                placeholder="Mis. Administrasi, Penjualan"
-              />
-            </div>
+            <TagListInput
+              id="profile-locations"
+              label="Preferensi lokasi"
+              values={preferredLocations}
+              onChange={setPreferredLocations}
+              placeholder="Tambah kota, mis. Jakarta"
+              hint="Tambahkan kota yang kamu incar."
+            />
+            <TagListInput
+              id="profile-categories"
+              label="Preferensi kategori"
+              values={preferredCategories}
+              onChange={setPreferredCategories}
+              placeholder="Tambah kategori, mis. Administrasi"
+              hint="Tambahkan bidang pekerjaan yang kamu minati."
+            />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="profile-resume">URL CV (opsional)</Label>

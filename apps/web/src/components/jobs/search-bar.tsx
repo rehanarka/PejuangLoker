@@ -58,7 +58,7 @@ export function SearchBar({
       onSubmit={submit}
       role="search"
       aria-label="Pencarian lowongan"
-      className="rounded-xl border border-white/10 bg-white p-3 shadow-popover dark:bg-card"
+      className="rounded-[22px] border border-border bg-card p-2.5 shadow-popover"
     >
       <div className="grid gap-2 md:grid-cols-[1.6fr_1fr_0.8fr_auto]">
         <label className="relative block">
@@ -71,7 +71,7 @@ export function SearchBar({
             value={q}
             onChange={(event) => setQ(event.target.value)}
             placeholder="Posisi, skill, atau perusahaan"
-            className="h-11 border-transparent bg-muted/60 pl-9 focus-visible:bg-card"
+            className="h-11 rounded-full border-transparent bg-surface-soft pl-9 focus-visible:bg-card"
           />
         </label>
 
@@ -84,7 +84,7 @@ export function SearchBar({
               id="search-location"
               value={location}
               onChange={(event) => setLocation(event.target.value)}
-              className="h-11 border-transparent bg-muted/60 focus-visible:bg-card"
+              className="h-11 rounded-full border-transparent bg-surface-soft focus-visible:bg-card"
             >
               <option value="">Semua lokasi</option>
               {locations.map((item) => (
@@ -103,7 +103,7 @@ export function SearchBar({
                 value={location}
                 onChange={(event) => setLocation(event.target.value)}
                 placeholder="Kota atau provinsi"
-                className="h-11 border-transparent bg-muted/60 pl-9 focus-visible:bg-card"
+                className="h-11 rounded-full border-transparent bg-surface-soft pl-9 focus-visible:bg-card"
               />
             </div>
           )}
@@ -117,7 +117,7 @@ export function SearchBar({
             id="search-work-mode"
             value={workMode}
             onChange={(event) => setWorkMode(event.target.value)}
-            className="h-11 border-transparent bg-muted/60 focus-visible:bg-card"
+            className="h-11 rounded-full border-transparent bg-surface-soft focus-visible:bg-card"
           >
             <option value="">Semua tipe</option>
             {Object.entries(WORK_MODE_LABELS).map(([value, label]) => (
@@ -131,7 +131,7 @@ export function SearchBar({
         <div className="flex gap-2">
           <Button
             type="submit"
-            className="h-11 flex-1 bg-primary px-4 text-primary-foreground hover:bg-primary/90"
+            className="h-11 flex-1 px-4 shadow-sm hover:-translate-y-px"
           >
             <Search className="size-4" aria-hidden="true" />
             Cari

@@ -9,14 +9,33 @@ import { Logo } from "@/components/layout/logo";
 import { getInitials } from "@/lib/format";
 
 const NAV_LINKS = [
-  { href: "/jobs", label: "Cari Lowongan" },
+  { href: "/jobs", label: "Lowongan" },
   { href: "/companies", label: "Perusahaan" },
 ];
 
 export function LandingNav({ user }: { user: User | null }) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(true);
   const reduceMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    function handleScroll() {
+      const current = window.scrollY;
+
+      if (lastScrollY.current <= 48 && current > 48) {
+        setExpanded(false);
+      }
+      if (lastScrollY.current > 8 && current <= 8) {
+        setExpanded(true);
+      }
+
+      lastScrollY.current = current;
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     if (!expanded) return;

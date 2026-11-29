@@ -2,10 +2,8 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { ListFilter, RotateCcw, SlidersHorizontal } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import type { CategoryOption, LocationOption } from "@pejuang-loker/shared";
-import { Button } from "@/components/ui/button";
-import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
@@ -14,7 +12,6 @@ import {
   EXPERIENCE_LABELS,
   WORK_MODE_LABELS,
 } from "@/lib/labels";
-import { cn } from "@/lib/utils";
 
 const FILTER_KEYS = [
   "location",
@@ -29,11 +26,9 @@ const FILTER_KEYS = [
 function FiltersContent({
   categories,
   locations,
-  onNavigate,
 }: {
   categories: CategoryOption[];
   locations: LocationOption[];
-  onNavigate?: () => void;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -46,7 +41,6 @@ function FiltersContent({
     else params.delete(key);
     const query = params.toString();
     router.push(query ? `/jobs?${query}` : "/jobs");
-    onNavigate?.();
   }
 
   function commitSalary() {
@@ -62,16 +56,15 @@ function FiltersContent({
     setSalary("");
     const query = params.toString();
     router.push(query ? `/jobs?${query}` : "/jobs");
-    onNavigate?.();
   }
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-semibold">
-          Filter{" "}
+          Filter lowongan
           {activeCount > 0 ? (
-            <span className="ml-1 rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold text-secondary-foreground">
+            <span className="ml-2 rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold text-secondary-foreground">
               {activeCount} aktif
             </span>
           ) : null}
@@ -85,7 +78,7 @@ function FiltersContent({
         </button>
       </div>
 
-      <div className="space-y-3.5">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
         <div className="space-y-1.5">
           <Label htmlFor="filter-location">Lokasi</Label>
           <Select
@@ -119,13 +112,13 @@ function FiltersContent({
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="filter-work-mode">Tipe kerja</Label>
+          <Label htmlFor="filter-work-mode">Model kerja</Label>
           <Select
             id="filter-work-mode"
             value={searchParams.get("workMode") ?? ""}
             onChange={(event) => update("workMode", event.target.value)}
           >
-            <option value="">Semua tipe</option>
+            <option value="">Semua model</option>
             {Object.entries(WORK_MODE_LABELS).map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
@@ -135,13 +128,13 @@ function FiltersContent({
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="filter-employment">Tipe pekerjaan</Label>
+          <Label htmlFor="filter-employment">Status pekerjaan</Label>
           <Select
             id="filter-employment"
             value={searchParams.get("employmentType") ?? ""}
             onChange={(event) => update("employmentType", event.target.value)}
           >
-            <option value="">Semua</option>
+            <option value="">Semua status</option>
             {Object.entries(EMPLOYMENT_TYPE_LABELS).map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
@@ -194,13 +187,13 @@ function FiltersContent({
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="filter-posted">Dipublikasikan</Label>
+          <Label htmlFor="filter-posted">Tanggal diunggah</Label>
           <Select
             id="filter-posted"
             value={searchParams.get("postedWithin") ?? ""}
             onChange={(event) => update("postedWithin", event.target.value)}
           >
-            <option value="">Kapan saja</option>
+            <option value="">Semua waktu</option>
             <option value="1">24 jam terakhir</option>
             <option value="3">3 hari terakhir</option>
             <option value="7">7 hari terakhir</option>
@@ -233,50 +226,9 @@ export function JobFilters({
   categories: CategoryOption[];
   locations: LocationOption[];
 }) {
-  const [open, setOpen] = useState(false);
-  const searchParams = useSearchParams();
-  const activeCount = FILTER_KEYS.filter((key) => searchParams.get(key)).length;
-
   return (
-    <>
-      <aside className="hidden lg:block">
-        <div className="sticky top-24 rounded-xl border border-border bg-card p-5 shadow-card">
-          <FiltersContent categories={categories} locations={locations} />
-        </div>
-      </aside>
-
-      <div className="lg:hidden">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => setOpen(true)}
-          className={cn("h-10 w-full", activeCount > 0 && "border-primary/40 text-primary")}
-        >
-          <ListFilter className="size-4" />
-          Filter lowongan
-          {activeCount > 0 ? (
-            <span className="ml-1 rounded-full bg-secondary px-1.5 py-0.5 text-[10px] font-bold text-secondary-foreground">
-              {activeCount}
-            </span>
-          ) : null}
-        </Button>
-      </div>
-
-      <Dialog
-        open={open}
-        onOpenChange={setOpen}
-        title="Filter lowongan"
-        description="Pilih filter untuk mempersempit hasil pencarian."
-      >
-        <div className="mb-3 flex items-center gap-2 text-xs text-muted-foreground">
-          <SlidersHorizontal className="size-3.5" /> Perubahan langsung diterapkan.
-        </div>
-        <FiltersContent
-          categories={categories}
-          locations={locations}
-          onNavigate={() => setOpen(false)}
-        />
-      </Dialog>
-    </>
+    <div className="rounded-2xl border border-border bg-card p-4 shadow-card sm:p-5">
+      <FiltersContent categories={categories} locations={locations} />
+    </div>
   );
 }

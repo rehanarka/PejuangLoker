@@ -87,7 +87,7 @@ export function JobForm({
   );
   const [featured, setFeatured] = useState(initial?.featured ?? false);
   const [status, setStatus] = useState<JobStatus>(
-    initial?.status ?? "PENDING_REVIEW",
+    initial?.status ?? "ACTIVE",
   );
   const [description, setDescription] = useState(initial?.description ?? "");
   const [requirements, setRequirements] = useState(

@@ -8,6 +8,7 @@ import {
   ClipboardList,
   CopyCheck,
   FileUp,
+  Globe2,
   ScrollText,
   Users,
 } from "lucide-react";
@@ -53,6 +54,12 @@ export default async function AdminOverviewPage() {
               className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
             >
               <BriefcaseBusiness className="size-4" /> Kelola lowongan
+            </Link>
+            <Link
+              href="/admin/sources"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium transition hover:bg-muted"
+            >
+              <Globe2 className="size-4" /> Sumber scraping
             </Link>
             <Link
               href="/admin/imports"
@@ -196,12 +203,17 @@ export default async function AdminOverviewPage() {
             {imports.length > 0 ? (
               <ul className="divide-y divide-border">
                 {imports.slice(0, 4).map((batch) => (
-                  <li key={batch.id} className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
+                  <li
+                    key={batch.id}
+                    className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
+                  >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium">{batch.filename}</p>
+                      <p className="truncate text-sm font-medium">
+                        {batch.filename}
+                      </p>
                       <p className="text-xs text-muted-foreground">
-                        {IMPORT_STATUS_LABELS[batch.status]} · {batch.importedRows}/
-                        {batch.totalRows} terimpor
+                        {IMPORT_STATUS_LABELS[batch.status]} ·{" "}
+                        {batch.importedRows}/{batch.totalRows} terimpor
                       </p>
                     </div>
                     <span className="shrink-0 text-[11px] text-muted-foreground">
@@ -236,7 +248,10 @@ export default async function AdminOverviewPage() {
           {auditLogs.data.length > 0 ? (
             <ul className="divide-y divide-border">
               {auditLogs.data.map((log) => (
-                <li key={log.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0">
+                <li
+                  key={log.id}
+                  className="flex flex-wrap items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0"
+                >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">
                       <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">

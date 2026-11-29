@@ -49,5 +49,6 @@ app.enableCors({
 app.getHttpAdapter().getInstance().set('trust proxy', 1);
 app.enableShutdownHooks();
 
-const port = config.get<number>('API_PORT') ?? 3001;
+const port =
+  config.get<number>('PORT') ?? config.get<number>('API_PORT') ?? 3001;
 await app.listen(port);

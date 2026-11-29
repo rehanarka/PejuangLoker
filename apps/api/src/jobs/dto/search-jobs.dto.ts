@@ -1,5 +1,6 @@
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import {
+  IsBoolean,
   IsEnum,
   IsIn,
   IsInt,
@@ -52,6 +53,11 @@ export class SearchJobsDto extends PaginationQueryDto {
   @Min(1)
   @Max(90)
   postedWithin?: number;
+
+  @IsOptional()
+  @Transform(({ value }) => value === true || value === 'true' || value === '1')
+  @IsBoolean()
+  preferences?: boolean;
 
   @IsOptional()
   @IsIn(['newest', 'deadline', 'relevance'])

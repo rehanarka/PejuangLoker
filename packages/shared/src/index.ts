@@ -22,11 +22,7 @@ export type Role = "JOB_SEEKER" | "ADMIN";
 export type WorkMode = "ONSITE" | "HYBRID" | "REMOTE";
 
 export type EmploymentType =
-  | "FULL_TIME"
-  | "PART_TIME"
-  | "CONTRACT"
-  | "INTERNSHIP"
-  | "FREELANCE";
+  "FULL_TIME" | "PART_TIME" | "CONTRACT" | "INTERNSHIP" | "FREELANCE";
 
 export type ExperienceLevel = "ENTRY" | "JUNIOR" | "MID" | "SENIOR" | "LEAD";
 
@@ -51,19 +47,16 @@ export type ApplicationStatus =
 export type ImportStatus = "DRAFT" | "PROCESSING" | "COMPLETED" | "FAILED";
 
 export type ImportRowStatus =
-  | "VALID"
-  | "INVALID"
-  | "IMPORTED"
-  | "DUPLICATE"
-  | "FAILED";
+  "VALID" | "INVALID" | "IMPORTED" | "DUPLICATE" | "FAILED";
 
 export type DuplicateStatus = "PENDING" | "MERGED" | "IGNORED";
 
 export type SourceMethod =
-  | "MANUAL"
-  | "EMPLOYER_SUBMISSION"
-  | "CSV_IMPORT"
-  | "API_FEED";
+  "MANUAL" | "EMPLOYER_SUBMISSION" | "CSV_IMPORT" | "API_FEED" | "URL_SCRAPE";
+
+export type ScrapeStatus = "ACTIVE" | "PAUSED" | "ERROR";
+
+export type ScrapeMode = "SINGLE_URL" | "LISTING";
 
 export const WORK_MODES: WorkMode[] = ["ONSITE", "HYBRID", "REMOTE"];
 
@@ -176,6 +169,7 @@ export interface CompanyDetail extends CompanySummary {
 
 export interface JobDetail extends JobSummary {
   description: string;
+  descriptionIsSummary: boolean;
   requirements: string[];
   benefits: string[];
   appliedByMe: boolean;
@@ -317,4 +311,75 @@ export interface AuditLogRecord {
   metadata: Record<string, unknown> | null;
   ip: string | null;
   createdAt: string;
+}
+
+export interface ScrapeSourceRecord {
+  id: string;
+  url: string;
+  label: string | null;
+  mode: ScrapeMode;
+  status: ScrapeStatus;
+  frequencyHours: number;
+  lastRunAt: string | null;
+  nextRunAt: string;
+  lastError: string | null;
+  lastJobId: string | null;
+  lastFound: number;
+  lastImported: number;
+  lastSkipped: number;
+  successCount: number;
+  failureCount: number;
+  consecutiveFailures: number;
+  createdByEmail: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type JobReportStatus = "PENDING" | "REVIEWED" | "DISMISSED";
+
+export const JOB_REPORT_REASONS = [
+  "Informasi tidak akurat",
+  "Lowongan sudah ditutup",
+  "Penipuan atau spam",
+  "Sumber tidak valid",
+  "Lainnya",
+] as const;
+
+export interface JobReportRecord {
+  id: string;
+  jobId: string;
+  reason: string;
+  note: string | null;
+  status: JobReportStatus;
+  reporterEmail: string | null;
+  reviewedByEmail: string | null;
+  reviewedAt: string | null;
+  createdAt: string;
+  job: {
+    id: string;
+    slug: string;
+    title: string;
+    company: { name: string };
+  };
+}
+
+export interface ScrapeSearchRecord {
+  id: string;
+  keyword: string;
+  location: string;
+  pages: number;
+  status: ScrapeStatus;
+  frequencyHours: number;
+  lastRunAt: string | null;
+  nextRunAt: string;
+  lastError: string | null;
+  lastFound: number;
+  lastImported: number;
+  lastSkipped: number;
+  successCount: number;
+  failureCount: number;
+  consecutiveFailures: number;
+  createdByEmail: string | null;
+  createdAt: string;
+  updatedAt: string;
 }

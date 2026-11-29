@@ -48,7 +48,11 @@ export function toJobSummary(
     status: job.status,
     company: toCompanySummary(job.company),
     category: job.category
-      ? { id: job.category.id, name: job.category.name, slug: job.category.slug }
+      ? {
+          id: job.category.id,
+          name: job.category.name,
+          slug: job.category.slug,
+        }
       : null,
     locationCity: job.locationCity,
     locationProvince: job.locationProvince,
@@ -74,10 +78,14 @@ export function toJobDetail(
   appliedByMe = false,
   savedJobIds?: Set<string>,
 ): JobDetail {
-  const summary = toJobSummary(job as unknown as JobWithCompany, savedByMe ? new Set([job.id]) : undefined);
+  const summary = toJobSummary(
+    job as unknown as JobWithCompany,
+    savedByMe ? new Set([job.id]) : undefined,
+  );
   return {
     ...summary,
     description: job.description,
+    descriptionIsSummary: job.descriptionIsSummary,
     requirements: job.requirements,
     benefits: job.benefits,
     appliedByMe,

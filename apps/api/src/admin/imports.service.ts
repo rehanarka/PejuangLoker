@@ -201,7 +201,7 @@ export class ImportsService {
             sourceUrl: result.parsed.sourceUrl,
             deadline: result.parsed.deadline,
             publishedAt: result.parsed.publishedAt,
-            status: JobStatus.PENDING_REVIEW,
+            status: JobStatus.ACTIVE,
           },
           actor,
           {

@@ -13,6 +13,47 @@ export class JobsService {
   async search(dto: SearchJobsDto, userId?: string): Promise<Paginated<JobSummary>> {
     const conditions: Prisma.JobWhereInput[] = [];
 
+    const profile =
+      dto.preferences && userId
+        ? await this.prisma.userProfile.findUnique({ where: { userId } })
+        : null;
+
+    if (profile) {
+      const preferenceConditions: Prisma.JobWhereInput[] = [
+        ...profile.preferredLocations.map((location) => ({
+          OR: [
+            { locationCity: { contains: location, mode: 'insensitive' as const } },
+            {
+              locationProvince: {
+                contains: location,
+                mode: 'insensitive' as const,
+              },
+            },
+          ],
+        })),
+        ...[...profile.skills, ...profile.preferredCategories].map((term) => ({
+          OR: [
+            { title: { contains: term, mode: 'insensitive' as const } },
+            { description: { contains: term, mode: 'insensitive' as const } },
+            {
+              category: {
+                name: { contains: term, mode: 'insensitive' as const },
+              },
+            },
+            {
+              skills: {
+                some: { name: { contains: term, mode: 'insensitive' as const } },
+              },
+            },
+          ],
+        })),
+      ];
+
+      if (preferenceConditions.length > 0) {
+        conditions.push({ OR: preferenceConditions });
+      }
+    }
+
     if (dto.q) {
       conditions.push({
         OR: [
@@ -68,6 +109,7 @@ export class JobsService {
 
     const where: Prisma.JobWhereInput = {
       status: JobStatus.ACTIVE,
+      duplicateOfJobId: null,
       ...(conditions.length > 0 ? { AND: conditions } : {}),
     };
 
@@ -119,7 +161,8 @@ export class JobsService {
       job.status === JobStatus.DRAFT ||
       job.status === JobStatus.PENDING_REVIEW ||
       job.status === JobStatus.REJECTED ||
-      job.status === JobStatus.ARCHIVED
+      job.status === JobStatus.ARCHIVED ||
+      job.duplicateOfJobId !== null
     ) {
       throw new NotFoundException('Lowongan tidak ditemukan atau sudah tidak aktif.');
     }
@@ -135,6 +178,7 @@ export class JobsService {
       where: {
         id: { not: job.id },
         status: JobStatus.ACTIVE,
+        duplicateOfJobId: null,
         OR: similarConditions,
       },
       include: { company: true, category: true },

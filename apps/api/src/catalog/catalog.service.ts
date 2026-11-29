@@ -12,7 +12,11 @@ export class CatalogService {
       this.prisma.jobCategory.findMany({ orderBy: { name: 'asc' } }),
       this.prisma.job.groupBy({
         by: ['categoryId'],
-        where: { status: JobStatus.ACTIVE, categoryId: { not: null } },
+        where: {
+          status: JobStatus.ACTIVE,
+          duplicateOfJobId: null,
+          categoryId: { not: null },
+        },
         _count: { _all: true },
       }),
     ]);
@@ -34,7 +38,7 @@ export class CatalogService {
   async locations(): Promise<LocationOption[]> {
     const groups = await this.prisma.job.groupBy({
       by: ['locationCity', 'locationProvince'],
-      where: { status: JobStatus.ACTIVE },
+      where: { status: JobStatus.ACTIVE, duplicateOfJobId: null },
       _count: { _all: true },
       orderBy: { _count: { locationCity: 'desc' } },
     });

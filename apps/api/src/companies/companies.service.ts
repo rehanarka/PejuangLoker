@@ -18,7 +18,7 @@ export class CompaniesService {
     q?: string,
   ): Promise<Paginated<CompanyDirectoryItem>> {
     const where: Prisma.CompanyWhereInput = {
-      jobs: { some: { status: JobStatus.ACTIVE } },
+      jobs: { some: { status: JobStatus.ACTIVE, duplicateOfJobId: null } },
       ...(q
         ? {
             OR: [
@@ -35,7 +35,13 @@ export class CompaniesService {
         where,
         include: {
           locations: { orderBy: { isPrimary: 'desc' } },
-          _count: { select: { jobs: { where: { status: JobStatus.ACTIVE } } } },
+          _count: {
+            select: {
+              jobs: {
+                where: { status: JobStatus.ACTIVE, duplicateOfJobId: null },
+              },
+            },
+          },
         },
         orderBy: { name: 'asc' },
         skip: (dto.page - 1) * dto.perPage,
@@ -62,12 +68,16 @@ export class CompaniesService {
       include: {
         locations: { orderBy: { isPrimary: 'desc' } },
         jobs: {
-          where: { status: JobStatus.ACTIVE },
+          where: { status: JobStatus.ACTIVE, duplicateOfJobId: null },
           include: { company: true, category: true },
           orderBy: { publishedAt: { sort: 'desc', nulls: 'last' } },
           take: 24,
         },
-        _count: { select: { jobs: { where: { status: JobStatus.ACTIVE } } } },
+        _count: {
+          select: {
+            jobs: { where: { status: JobStatus.ACTIVE, duplicateOfJobId: null } },
+          },
+        },
       },
     });
 

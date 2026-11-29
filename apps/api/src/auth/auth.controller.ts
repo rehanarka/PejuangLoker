@@ -72,10 +72,12 @@ export class AuthController {
     const secure =
       this.config.get<string>('NODE_ENV') === 'production' &&
       this.config.get<string>('COOKIE_SECURE') !== 'false';
+    const sameSite = (this.config.get<string>('COOKIE_SAME_SITE') ||
+      (secure ? 'none' : 'lax')) as CookieOptions['sameSite'];
 
     return {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite,
       secure,
       path: '/',
       maxAge: 7 * 24 * 60 * 60 * 1000,

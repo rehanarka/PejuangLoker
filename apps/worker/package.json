@@ -12,8 +12,10 @@
   "dependencies": {
     "@prisma/client": "6.19.3",
     "bullmq": "^6.7.3",
+    "cheerio": "^1.2.0",
     "dotenv": "^17.2.3",
-    "ioredis": "^6.0.0"
+    "ioredis": "^6.0.0",
+    "robots-parser": "^3.0.1"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

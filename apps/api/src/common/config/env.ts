@@ -8,9 +8,11 @@ const envSchema = z.object({
   JWT_SECRET: z.string().default('dev-only-secret-change-me-in-production'),
   WEB_ORIGIN: z.string().default('http://localhost:3000'),
   API_PORT: z.coerce.number().int().positive().default(3001),
+  PORT: z.coerce.number().int().positive().optional(),
   REDIS_URL: z.string().default('redis://localhost:6379'),
   QUEUE_ENABLED: z.enum(['true', 'false']).default('false'),
   COOKIE_SECURE: z.enum(['true', 'false']).optional(),
+  COOKIE_SAME_SITE: z.enum(['lax', 'strict', 'none']).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

@@ -105,7 +105,7 @@ export class AdminJobsService {
   ): Promise<JobSummary> {
     const companyId = await this.resolveCompany(dto, actor);
     const categoryId = await this.resolveCategory(dto);
-    const status = dto.status ?? JobStatus.PENDING_REVIEW;
+    const status = dto.status ?? JobStatus.ACTIVE;
 
     if (dto.salaryMin !== undefined && dto.salaryMax !== undefined) {
       if (dto.salaryMin > dto.salaryMax) {

@@ -10,7 +10,7 @@ export class SavedJobsService {
 
   async list(userId: string): Promise<SavedJobRecord[]> {
     const saved = await this.prisma.savedJob.findMany({
-      where: { userId },
+      where: { userId, job: { duplicateOfJobId: null } },
       include: {
         job: { include: { company: true, category: true } },
       },
@@ -30,7 +30,11 @@ export class SavedJobsService {
       include: { company: true, category: true },
     });
 
-    if (!job || job.status !== JobStatus.ACTIVE) {
+    if (
+      !job ||
+      job.status !== JobStatus.ACTIVE ||
+      job.duplicateOfJobId !== null
+    ) {
       throw new NotFoundException('Lowongan tidak ditemukan atau sudah tidak aktif.');
     }
 

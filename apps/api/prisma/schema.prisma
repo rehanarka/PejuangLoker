@@ -80,6 +80,24 @@ enum SourceMethod {
   EMPLOYER_SUBMISSION
   CSV_IMPORT
   API_FEED
+  URL_SCRAPE
+}
+
+enum ScrapeStatus {
+  ACTIVE
+  PAUSED
+  ERROR
+}
+
+enum ScrapeMode {
+  SINGLE_URL
+  LISTING
+}
+
+enum JobReportStatus {
+  PENDING
+  REVIEWED
+  DISMISSED
 }
 
 model User {
@@ -99,6 +117,10 @@ model User {
   auditLogs              AuditLog[]              @relation("AuditActor")
   duplicateResolutions   DuplicateCandidate[]    @relation("DuplicateResolver")
   notificationPreference NotificationPreference?
+  scrapeSources          ScrapeSource[]           @relation("ScrapeSourceCreator")
+  scrapeSearches         ScrapeSearch[]           @relation("ScrapeSearchCreator")
+  jobReports             JobReport[]              @relation("JobReportReporter")
+  reviewedReports        JobReport[]              @relation("JobReportReviewer")
 }
 
 model UserProfile {
@@ -171,6 +193,7 @@ model Job {
   slug            String          @unique
   title           String
   description     String          @db.Text
+  descriptionIsSummary Boolean    @default(false)
   requirements    String[]        @default([])
   benefits        String[]        @default([])
   companyId       String          @db.Uuid
@@ -186,7 +209,7 @@ model Job {
   isSalaryVisible Boolean         @default(true)
   publishedAt     DateTime?
   deadline        DateTime?
-  status          JobStatus       @default(PENDING_REVIEW)
+  status          JobStatus       @default(ACTIVE)
   lastCheckedAt   DateTime?
   featured        Boolean         @default(false)
   createdById     String?         @db.Uuid
@@ -196,12 +219,16 @@ model Job {
   company            Company              @relation(fields: [companyId], references: [id], onDelete: Restrict)
   category           JobCategory?         @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   createdBy          User?                @relation("JobCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  duplicateOfJobId   String?              @db.Uuid
+  duplicateOf        Job?                 @relation("JobDuplicate", fields: [duplicateOfJobId], references: [id], onDelete: SetNull)
+  duplicates         Job[]                @relation("JobDuplicate")
   skills             JobSkill[]           @relation("JobSkills")
   sources            JobSource[]
   savedBy            SavedJob[]
   applications       Application[]
   duplicatePrimary   DuplicateCandidate[] @relation("DuplicatePrimary")
   duplicateSecondary DuplicateCandidate[] @relation("DuplicateSecondary")
+  reports            JobReport[]
 
   @@index([status, publishedAt])
   @@index([locationCity])
@@ -210,6 +237,7 @@ model Job {
   @@index([categoryId])
   @@index([companyId])
   @@index([deadline])
+  @@index([duplicateOfJobId])
 }
 
 model JobSource {
@@ -217,6 +245,7 @@ model JobSource {
   jobId         String       @db.Uuid
   sourceName    String
   sourceUrl     String
+  canonicalUrl  String?      @unique
   externalId    String?
   method        SourceMethod @default(MANUAL)
   discoveredAt  DateTime     @default(now())
@@ -343,6 +372,81 @@ model AuditLog {
   @@index([createdAt])
   @@index([actorId])
   @@index([entityType, entityId])
+}
+
+model ScrapeSource {
+  id             String       @id @default(uuid()) @db.Uuid
+  url                 String       @unique
+  label               String?
+  mode                ScrapeMode   @default(LISTING)
+  status              ScrapeStatus @default(ACTIVE)
+  frequencyHours      Int          @default(24)
+  lastRunAt           DateTime?
+  nextRunAt           DateTime     @default(now())
+  lastError           String?      @db.Text
+  lastJobId           String?      @db.Uuid
+  lastFound           Int          @default(0)
+  lastImported        Int          @default(0)
+  lastSkipped         Int          @default(0)
+  successCount        Int          @default(0)
+  failureCount        Int          @default(0)
+  consecutiveFailures Int          @default(0)
+  createdById         String       @db.Uuid
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  createdBy User @relation("ScrapeSourceCreator", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@index([status, nextRunAt])
+  @@index([createdById])
+}
+
+model ScrapeSearch {
+  id                  String       @id @default(uuid()) @db.Uuid
+  keyword             String
+  location            String       @default("Indonesia")
+  pages               Int          @default(1)
+  status              ScrapeStatus @default(ACTIVE)
+  frequencyHours      Int          @default(24)
+  lastRunAt           DateTime?
+  nextRunAt           DateTime     @default(now())
+  lastError           String?      @db.Text
+  lastFound           Int          @default(0)
+  lastImported        Int          @default(0)
+  lastSkipped         Int          @default(0)
+  successCount        Int          @default(0)
+  failureCount        Int          @default(0)
+  consecutiveFailures Int          @default(0)
+  createdById         String       @db.Uuid
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  createdBy User @relation("ScrapeSearchCreator", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@unique([createdById, keyword, location])
+  @@index([status, nextRunAt])
+  @@index([createdById])
+}
+
+model JobReport {
+  id           String          @id @default(uuid()) @db.Uuid
+  jobId        String          @db.Uuid
+  reporterId   String?         @db.Uuid
+  reason       String
+  note         String?         @db.Text
+  status       JobReportStatus @default(PENDING)
+  reviewedById String?         @db.Uuid
+  reviewedAt   DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  job        Job   @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  reporter   User? @relation("JobReportReporter", fields: [reporterId], references: [id], onDelete: SetNull)
+  reviewedBy User? @relation("JobReportReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([jobId])
+  @@index([reporterId])
 }
 
 model NotificationPreference {

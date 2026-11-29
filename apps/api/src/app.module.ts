@@ -15,7 +15,9 @@ import { CompaniesModule } from './companies/companies.module.js';
 import { HealthModule } from './health/health.module.js';
 import { JobsModule } from './jobs/jobs.module.js';
 import { MeModule } from './me/me.module.js';
+import { ReportsModule } from './reports/reports.module.js';
 import { SavedJobsModule } from './saved-jobs/saved-jobs.module.js';
+import { ScrapeModule } from './scrape/scrape.module.js';
 
 @Module({
   imports: [
@@ -35,6 +37,8 @@ import { SavedJobsModule } from './saved-jobs/saved-jobs.module.js';
     CatalogModule,
     SavedJobsModule,
     ApplicationsModule,
+    ReportsModule,
+    ScrapeModule,
     AdminModule,
     HealthModule,
   ],

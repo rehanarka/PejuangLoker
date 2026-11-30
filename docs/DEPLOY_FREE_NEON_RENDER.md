@@ -63,6 +63,13 @@ Untuk mode cron, Redis opsional; isi tetap agar tidak perlu ubah kode.
 
 ## 3. Render — API
 
+**Blueprint dulu (cara tercepat):** file `render.yaml` di root repo sudah siap — di Render
+pilih **New → Blueprint**, hubungkan repo, Render membaca service `pejuangloker-api` +
+database `pejuangloker-db` otomatis. Isi manual hanya `REDIS_URL`, `ADMIN_EMAIL`,
+`ADMIN_PASSWORD` (ditandai `sync: false`).
+
+Manual (kalau tidak pakai blueprint):
+
 1. New → **Web Service** → hubungkan repo GitHub.
 2. Language: **Docker**.
 3. Dockerfile path: `infra/docker/api.Dockerfile`
